@@ -33,6 +33,10 @@ export default function fullscreenMix(art) {
       },
       async set(value) {
         if (value) {
+          // Leave the other states first: leaving fullscreenWeb moves the
+          // player back into its container, which would exit the fullscreen
+          // if it were done after the request.
+          art.state = 'fullscreen'
           await screenfull.request($player)
         }
         else {
