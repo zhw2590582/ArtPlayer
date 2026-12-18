@@ -578,11 +578,13 @@ art.on('ready', () => {
 -   Type: `Setter/Getter`
 -   Parameter: `String`
 
-Gets or sets the player's current state. Supported values: `standard` (normal), `mini` (mini window), `pip` (picture-in-picture), `fullscreen` (window fullscreen), `fullscreenWeb` (webpage fullscreen).
+Gets the player's current state: `standard` (normal), `mini` (mini window), `pip` (picture-in-picture), `fullscreen` (window fullscreen) or `fullscreenWeb` (webpage fullscreen).
+
+Setting it only leaves every state other than the given one, it does not enter the given state. `art.state = 'standard'` leaves the current state and returns to normal. To enter a state, use `art.mini`, `art.pip`, `art.fullscreen` or `art.fullscreenWeb`.
 
 <div className="run-code">▶ Run Code</div>
 
-```js{8}
+```js{8,10}
 var art = new Artplayer({
     container: '.artplayer-app',
     url: '/assets/sample/video.mp4',
@@ -590,7 +592,9 @@ var art = new Artplayer({
 
 art.on('ready', () => {
     console.info(art.state); // Default is 'standard'
-    art.state = 'mini';
+    art.mini = true;
+    console.info(art.state); // 'mini'
+    art.state = 'standard';
 });
 ```
 
