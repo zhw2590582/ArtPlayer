@@ -577,11 +577,13 @@ art.on('ready', () => {
 -   Type: `Setter/Getter`
 -   Parameter: `String`
 
-获取或设置播放器当前状态，支持：`standard`（正常）、`mini`（迷你窗）、`pip`（画中画）、`fullscreen`（窗口全屏）、`fullscreenWeb`（网页全屏）。
+获取播放器当前状态：`standard`（正常）、`mini`（迷你窗）、`pip`（画中画）、`fullscreen`（窗口全屏）、`fullscreenWeb`（网页全屏）。
+
+设置时只会退出指定值以外的其他状态，不会进入指定状态。`art.state = 'standard'` 会退出当前状态并回到正常状态。进入某个状态请使用 `art.mini`、`art.pip`、`art.fullscreen` 或 `art.fullscreenWeb`。
 
 <div className="run-code">▶ Run Code</div>
 
-```js{8}
+```js{8,10}
 var art = new Artplayer({
     container: '.artplayer-app',
     url: '/assets/sample/video.mp4',
@@ -589,7 +591,9 @@ var art = new Artplayer({
 
 art.on('ready', () => {
     console.info(art.state); // 默认 standard
-    art.state = 'mini';
+    art.mini = true;
+    console.info(art.state); // mini
+    art.state = 'standard';
 });
 ```
 
