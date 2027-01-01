@@ -34,9 +34,9 @@ export function vttToBlob(vttText) {
 
 export function assToVtt(ass) {
   const reAss = new RegExp(
-    'Dialogue:\\s\\d,'
-    + '(\\d+:\\d\\d:\\d\\d.\\d\\d),'
-    + '(\\d+:\\d\\d:\\d\\d.\\d\\d),'
+    'Dialogue:\\s*(?:Marked=)?-?\\d+\\s*,'
+    + '\\s*(\\d+:\\d+:\\d+.\\d{1,3}),'
+    + '\\s*(\\d+:\\d+:\\d+.\\d{1,3}),'
     + '([^,]*),'
     + '([^,]*),'
     + '(?:[^,]*,){4}'
@@ -66,6 +66,19 @@ export function assToVtt(ass) {
       .join('')
   }
 
+  function removeTags(text) {
+    let drawing = false
+    return text.replace(/\{([^}]*)\}|[^{]+/g, (part, tags) => {
+      if (tags === undefined)
+        return drawing ? '' : part
+      // {\p1} starts a vector drawing, {\p0} ends it
+      const modes = tags.match(/\\p\d/g)
+      if (modes)
+        drawing = modes.pop() !== '\\p0'
+      return ''
+    })
+  }
+
   return (
     `WEBVTT`
     + `\n`
@@ -79,12 +92,13 @@ export function assToVtt(ass) {
           return {
             start: fixTime(m[1].trim()),
             end: fixTime(m[2].trim()),
-            text: m[5]
-              .replace(/\{[\s\S]*?\}/g, '')
+            text: removeTags(m[5])
+              .replace(/\\[nh]/g, ' ')
               .replace(/(\\N)/g, '\n')
-              .trim()
               .split(/\r?\n/)
               .map(item => item.trim())
+              // An empty line would end the cue
+              .filter(Boolean)
               .join('\n'),
           }
         })

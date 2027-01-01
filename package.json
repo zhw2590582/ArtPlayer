@@ -33,6 +33,7 @@
     "build:i18n": "node ./scripts/build-i18n.js",
     "build:test": "node ./scripts/build-test.js",
     "test:playback": "node --test test/playback.test.js",
+    "test:subtitle": "node --test test/subtitle.test.js",
     "trans:docs": "node ./scripts/trans-docs.js",
     "create:plugin": "node ./scripts/plugin/create.js",
     "test:dash-control": "node --test test/dash-control.test.js",
